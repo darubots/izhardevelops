@@ -1,0 +1,90 @@
+@import 'variables';
+
+//=================================================================
+// BASE & RESET STYLES
+//=================================================================
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: $fs-base;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-main;
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color $anim-speed-normal $anim-ease, color $anim-speed-normal $anim-ease;
+}
+
+a {
+    color: var(--color-accent-primary);
+    text-decoration: none;
+    transition: color $anim-speed-fast $anim-ease;
+
+    &:hover {
+        filter: brightness(1.2);
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+//=================================================================
+// TYPOGRAPHY & LAYOUT HELPERS
+//=================================================================
+
+h1, h2, h3, h4 {
+    font-weight: $fw-semibold;
+    margin-bottom: $spacing-unit * 0.75;
+    line-height: 1.2;
+    color: var(--color-text-heading);
+}
+
+h1 { font-size: $fs-h1; }
+h2 { font-size: $fs-h2; }
+h3 { font-size: $fs-h3; }
+h4 { font-size: $fs-h4; }
+
+p {
+    font-size: $fs-p;
+    margin-bottom: $spacing-unit;
+    color: var(--color-text-secondary);
+}
+
+.container {
+    width: 100%;
+    max-width: $container-max-width;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 $container-padding;
+}
+
+main > section {
+    padding: ($spacing-unit * 4) 0;
+}
+
+// Utility class to apply the main gradient to text elements
+.gradient-text {
+    background: $gradient-main;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}

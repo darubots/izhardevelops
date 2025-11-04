@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Futuristic Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">FP</a>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Portofolio</a></li>
+                        <li><a href="shop.html" class="active">Toko</a></li>
+                    </ul>
+                </nav>
+                <div class="header-controls">
+                    <label class="theme-switcher">
+                        <input type="checkbox" class="theme-toggle-input">
+                        <span class="slider"></span>
+                    </label>
+                    <button class="hamburger-menu" aria-label="Open navigation menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" data-animation="zoomIn">
+            <div class="container">
+                <h1 class="gradient-text">Digital Creation Store</h1>
+                <p>Discover unique digital assets and tools to elevate your projects.</p>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <div class="container">
+                <h2>Categories</h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-animation="fadeInUp" data-category="all">
+                        <img src="assets/icon-all.svg" alt="All">
+                        <span>Semua</span>
+                    </button>
+                    <button class="filter-btn" data-animation="fadeInUp" data-category="hosting">
+                        <img src="assets/icon-hosting.svg" alt="Hosting">
+                        <span>Hosting</span>
+                    </button>
+                    <button class="filter-btn" data-animation="fadeInUp" data-category="panel">
+                        <img src="assets/icon-panel.svg" alt="Panel">
+                        <span>Panel</span>
+                    </button>
+                    <button class="filter-btn" data-animation="fadeInUp" data-category="script">
+                        <img src="assets/icon-script.svg" alt="Script">
+                        <span>Skrip</span>
+                    </button>
+                    <button class="filter-btn" data-animation="fadeInUp" data-category="subscription">
+                        <img src="assets/icon-subscription.svg" alt="Subscription">
+                        <span>Langganan</span>
+                    </button>
+                    <button class="filter-btn" data-animation="fadeInUp" data-category="topup">
+                        <img src="assets/icon-topup.svg" alt="Top Up">
+                        <span>Top Up</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-grid-section">
+            <div class="container">
+                <div class="product-grid">
+                    <div class="product-card" data-animation="fadeInUp" data-category="hosting">
+                        <h3>Cloud Hosting Tier 1</h3>
+                        <p>High-speed cloud hosting for demanding applications.</p>
+                        <div class="price">$15/mo</div>
+                        <ul class="features">
+                            <li>10GB SSD Storage</li>
+                            <li>Unmetered Bandwidth</li>
+                            <li>Free SSL</li>
+                        </ul>
+                        <button class="btn btn-primary">Pesan Sekarang</button>
+                    </div>
+                    <div class="product-card" data-animation="fadeInUp" data-category="panel">
+                        <h3>Admin Control Panel</h3>
+                        <p>A modern and intuitive control panel for your server.</p>
+                        <div class="price">$49</div>
+                        <ul class="features">
+                            <li>Real-time Analytics</li>
+                            <li>User Management</li>
+                            <li>Easy Configuration</li>
+                        </ul>
+                        <button class="btn btn-primary">Pesan Sekarang</button>
+                    </div>
+                    <div class="product-card" data-animation="fadeInUp" data-category="script">
+                        <h3>JS Animation Library</h3>
+                        <p>Lightweight library for complex UI animations.</p>
+                        <div class="price">$25</div>
+                        <ul class="features">
+                            <li>Plug and Play</li>
+                            <li>Highly Performant</li>
+                            <li>Well Documented</li>
+                        </ul>
+                        <button class="btn btn-primary">Pesan Sekarang</button>
+                    </div>
+                    <div class="product-card" data-animation="fadeInUp" data-category="subscription">
+                        <h3>Pro Design Tools</h3>
+                        <p>Monthly access to our suite of design software.</p>
+                        <div class="price">$20/mo</div>
+                        <ul class="features">
+                            <li>Vector Editor</li>
+                            <li>Prototyping App</li>
+                            <li>Cloud Storage</li>
+                        </ul>
+                        <button class="btn btn-primary">Pesan Sekarang</button>
+                    </div>
+                     <div class="product-card" data-animation="fadeInUp" data-category="topup">
+                        <h3>Game Credits</h3>
+                        <p>Top up your credits for your favorite online game.</p>
+                        <div class="price">$10 - $100</div>
+                        <ul class="features">
+                            <li>Instant Delivery</li>
+                            <li>Secure Payment</li>
+                            <li>Multiple Games Supported</li>
+                        </ul>
+                        <button class="btn btn-primary">Pesan Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer-bottom">
+        <div class="container">
+            <p>&copy; 2025 Futuristic Portofolio. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="GitHub"><img src="assets/icon-github.svg" alt="GitHub"></a>
+                <a href="#" aria-label="LinkedIn"><img src="assets/icon-linkedin.svg" alt="LinkedIn"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

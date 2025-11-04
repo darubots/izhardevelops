@@ -1,0 +1,130 @@
+@import 'variables';
+
+// This file contains a curated list of animations based on Animate.css and custom ones.
+
+//=================================================================
+// Animation Base Class
+//=================================================================
+.animated {
+    animation-duration: $anim-speed-normal;
+    animation-fill-mode: both;
+}
+
+.animated.infinite {
+    animation-iteration-count: infinite;
+}
+
+//=================================================================
+// Keyframes
+//=================================================================
+
+// --- Entrances ---
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale3d(0.3, 0.3, 0.3);
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+// --- Exits ---
+@keyframes zoomOut {
+    from {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+        transform: scale3d(0.3, 0.3, 0.3);
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+// --- Attention Seekers ---
+@keyframes pulse {
+    from {
+        transform: scale3d(1, 1, 1);
+    }
+    50% {
+        transform: scale3d(1.05, 1.05, 1.05);
+    }
+    to {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px -5px var(--color-accent-primary);
+    }
+    50% {
+        box-shadow: 0 0 20px 0px var(--color-accent-primary);
+    }
+}
+
+// --- Specials ---
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+//=================================================================
+// Animation Classes
+//=================================================================
+
+// --- Entrances ---
+.zoomIn {
+    animation-name: zoomIn;
+}
+
+.fadeInUp {
+    animation-name: fadeInUp;
+}
+
+// --- Exits ---
+.zoomOut {
+    animation-name: zoomOut;
+    animation-duration: $anim-speed-normal;
+}
+
+// --- Attention Seekers ---
+.pulse {
+    animation-name: pulse;
+    animation-timing-function: ease-in-out;
+}
+
+.glow {
+    animation-name: glow;
+    animation-duration: 2s; // Slower for a subtle effect
+    animation-timing-function: ease-in-out;
+}
+
+// --- Specials ---
+.typewriter {
+    display: inline-block; // Important for width animation
+    overflow: hidden; // Hide text until revealed
+    white-space: nowrap; // Keep text on a single line
+    border-right: 2px solid var(--color-text-main); // The cursor
+    animation: typewriter $anim-speed-slow steps(40, end), 
+               blink-caret .75s step-end infinite;
+}
+
+// Keyframes for the typewriter cursor
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--color-text-main); }
+}

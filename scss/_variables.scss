@@ -1,0 +1,74 @@
+//=================================================================
+// THEME VARIABLES (CSS Custom Properties)
+//=================================================================
+
+:root,
+[data-theme='dark'] {
+    // -- Dark Mode Colors --
+    --color-bg-main: #0A0E1A;
+    --color-mica-bg: rgba(20, 25, 40, 0.75);
+    --color-mica-border: rgba(136, 146, 176, 0.2);
+    --color-text-main: #E0E0E0;
+    --color-text-secondary: #8892B0;
+    --color-text-heading: #ffffff;
+    --color-accent-primary: #00FFA3;
+    --color-accent-secondary: #00C6FF;
+    --color-icon-stroke: #8892B0;
+}
+
+[data-theme='light'] {
+    // -- Light Mode Colors --
+    --color-bg-main: #F5F7FA;
+    --color-mica-bg: rgba(255, 255, 255, 0.7);
+    --color-mica-border: rgba(29, 42, 60, 0.15);
+    --color-text-main: #1D2A3C;
+    --color-text-secondary: #5A677D;
+    --color-text-heading: #1D2A3C;
+    --color-accent-primary: #007BFF;
+    --color-accent-secondary: #007BFF;
+    --color-icon-stroke: #5A677D;
+}
+
+//=================================================================
+// STATIC VARIABLES (Sass)
+//=================================================================
+
+// -- Gradients --
+$gradient-main: linear-gradient(90deg, #00C6FF, #007BFF, #8A2BE2);
+
+// -- Typography --
+$font-main: 'Poppins', sans-serif;
+$fs-base: 1rem;
+$fs-h1: 3.052rem;
+$fs-h2: 2.441rem;
+$fs-h3: 1.953rem;
+$fs-h4: 1.563rem;
+$fs-p: 1rem;
+$fw-light: 300;
+$fw-regular: 400;
+$fw-semibold: 600;
+$fw-bold: 700;
+
+// -- Layout & Spacing --
+$spacing-unit: 1rem;
+$container-max-width: 1200px;
+$container-padding: $spacing-unit * 2;
+
+// -- Borders & Shadows --
+$border-radius-small: 4px;
+$border-radius-medium: 8px;
+$border-radius-large: 16px;
+$box-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.1);
+$box-shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+// -- Animation & Transitions --
+$anim-speed-fast: 0.2s;
+$anim-speed-normal: 0.4s;
+$anim-speed-slow: 0.6s;
+$anim-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+// -- Breakpoints --
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;

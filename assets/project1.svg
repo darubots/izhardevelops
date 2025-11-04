@@ -1,0 +1,10 @@
+<svg width="400" height="250" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="250" rx="8" fill="url(#grad)"/>
+<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, sans-serif" font-size="24" fill="rgba(255,255,255,0.8)">Project One</text>
+<defs>
+<linearGradient id="grad" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1a052e"/>
+<stop offset="1" stop-color="#0b0f2a"/>
+</linearGradient>
+</defs>
+</svg>

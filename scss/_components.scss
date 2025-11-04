@@ -1,0 +1,310 @@
+@import 'variables';
+
+//=================================================================
+// REUSABLE COMPONENTS
+//=================================================================
+
+//---------------------------------------
+// Card Style (Mica/Glass Effect)
+//---------------------------------------
+%mica-card {
+    background-color: var(--color-mica-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-mica-border);
+    border-radius: $border-radius-large;
+    box-shadow: $box-shadow-light;
+    padding: $spacing-unit * 1.5;
+    transition: transform $anim-speed-normal $anim-ease, 
+                box-shadow $anim-speed-normal $anim-ease, 
+                background-color $anim-speed-normal $anim-ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: $box-shadow-strong;
+    }
+}
+
+//---------------------------------------
+// Buttons
+//---------------------------------------
+.btn {
+    display: inline-block;
+    padding: ($spacing-unit * 0.75) ($spacing-unit * 1.5);
+    border-radius: $border-radius-medium;
+    font-weight: $fw-semibold;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    transition: transform $anim-speed-fast $anim-ease, 
+                background-color $anim-speed-fast $anim-ease, 
+                color $anim-speed-fast $anim-ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+    }
+}
+
+.btn-primary {
+    background-color: var(--color-accent-primary);
+    color: #0A0E1A;
+    [data-theme='light'] & { color: #ffffff; }
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-main);
+    border: 1px solid var(--color-mica-border);
+    &:hover { background-color: var(--color-mica-border); }
+}
+
+//=================================================================
+// LAYOUT COMPONENTS
+//=================================================================
+
+//---------------------------------------
+// Header, Navigation, Theme Switcher
+//---------------------------------------
+.site-header .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo a {
+    font-size: 1.5rem;
+    font-weight: $fw-bold;
+    color: var(--color-text-heading);
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: $spacing-unit * 2;
+}
+
+.nav-list a {
+    color: var(--color-text-secondary);
+    font-weight: $fw-semibold;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color $anim-speed-fast $anim-ease, border-color $anim-speed-fast $anim-ease;
+
+    &.active, &:hover {
+        color: var(--color-text-main);
+        border-bottom-color: var(--color-accent-primary);
+    }
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: $spacing-unit * 1.5;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-text-main);
+    margin: 5px 0;
+    transition: all $anim-speed-normal $anim-ease;
+}
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    .theme-toggle-input {
+        appearance: none;
+        -webkit-appearance: none;
+        position: absolute;
+    }
+
+    .slider {
+        position: relative;
+        width: 44px;
+        height: 22px;
+        background-color: var(--color-bg-main);
+        border: 1px solid var(--color-mica-border);
+        border-radius: 22px;
+        transition: background-color $anim-speed-normal $anim-ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 2px;
+            width: 16px;
+            height: 16px;
+            background-color: var(--color-text-secondary);
+            border-radius: 50%;
+            transition: transform $anim-speed-normal $anim-ease, background-color $anim-speed-normal $anim-ease;
+        }
+    }
+
+    .theme-toggle-input:checked + .slider::before {
+        transform: translateX(22px);
+        background-color: var(--color-accent-primary);
+    }
+}
+
+//---------------------------------------
+// Footer
+//---------------------------------------
+.site-footer-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links {
+    display: flex;
+    gap: $spacing-unit;
+}
+
+.social-links a img {
+    stroke: var(--color-icon-stroke);
+    transition: stroke $anim-speed-fast $anim-ease;
+    &:hover { stroke: var(--color-text-main); }
+}
+
+//=================================================================
+// PAGE-SPECIFIC COMPONENTS
+//=================================================================
+
+//---------------------------------------
+// Product Grid & Filtering
+//---------------------------------------
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: $spacing-unit * 1.5;
+}
+
+.product-card {
+    @extend %mica-card;
+    display: flex;
+    flex-direction: column;
+    opacity: 0; // Start hidden for animation
+
+    .price { font-weight: $fw-bold; color: var(--color-accent-secondary); }
+    .features { color: var(--color-text-secondary); font-size: 0.9rem; flex-grow: 1; }
+    .features li::before { content: '\2713'; position: absolute; left: 0; color: var(--color-accent-primary); }
+    .btn { margin-top: auto; }
+}
+
+.category-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: $spacing-unit * 1.5;
+    justify-content: center;
+    margin-top: $spacing-unit * 2;
+}
+
+.category-filters .filter-btn {
+    border: 1px solid transparent;
+    border-radius: $border-radius-medium;
+    padding: $spacing-unit / 2;
+    color: var(--color-text-secondary);
+    transition: color $anim-speed-fast $anim-ease;
+
+    img {
+        margin: 0 auto;
+        width: 50px;
+        height: 50px;
+        padding: 10px;
+        background-color: rgba(136, 146, 176, 0.1);
+        border-radius: 50%;
+        stroke: var(--color-accent-primary);
+        transition: stroke $anim-speed-fast $anim-ease, background-color $anim-speed-fast $anim-ease;
+        [data-theme='light'] & { background-color: rgba(29, 42, 60, 0.05); }
+    }
+
+    span {
+        display: block;
+        text-align: center;
+        font-size: 0.9rem;
+        margin-top: $spacing-unit;
+    }
+
+    &:hover { color: var(--color-text-main); }
+    &:hover img {
+        background-color: rgba(136, 146, 176, 0.2);
+        [data-theme='light'] & { background-color: rgba(29, 42, 60, 0.1); }
+    }
+
+    &.active img {
+        background-color: var(--color-accent-primary);
+        stroke: #0A0E1A;
+        [data-theme='light'] & { stroke: #ffffff; }
+    }
+}
+
+//---------------------------------------
+// Portfolio Page Components
+//---------------------------------------
+.project-card-horizontal, .info-card, .timeline-card, .contact-card {
+    @extend %mica-card;
+    opacity: 0; // Start hidden for animation
+}
+
+.project-card-horizontal {
+    .project-image img { border-radius: $border-radius-medium; }
+    .status {
+        padding: 5px 10px;
+        border-radius: $border-radius-small;
+        font-size: 0.8rem;
+        font-weight: $fw-semibold;
+        margin-top: $spacing-unit;
+        &.finished { background-color: rgba(0, 255, 163, 0.1); color: #00FFA3; }
+        [data-theme='light'] &.finished { background-color: rgba(0, 123, 255, 0.1); color: #007BFF; }
+        &.in-progress { background-color: rgba(226, 179, 43, 0.2); color: #E2B32B; }
+    }
+}
+
+.tags .tag {
+    background-color: rgba(0, 255, 163, 0.1);
+    color: #00FFA3;
+    padding: 5px 10px;
+    border-radius: $border-radius-small;
+    font-size: 0.9rem;
+    [data-theme='light'] & { background-color: rgba(0, 123, 255, 0.1); color: #007BFF; }
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: $spacing-unit * 2;
+    padding-bottom: $spacing-unit * 1.5;
+    border-left: 2px solid var(--color-accent-primary);
+    &:last-child { border-left-color: transparent; padding-bottom: 0; }
+    &::before {
+        content: '';
+        position: absolute;
+        left: -9px;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: var(--color-accent-primary);
+        border: 3px solid var(--color-bg-main);
+    }
+}
+
+.contact-card .social-links-large {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-unit * 1.5;
+    margin-top: $spacing-unit * 1.5;
+}
+
+.contact-card .social-links-large a img {
+    width: 32px;
+    height: 32px;
+    stroke: var(--color-icon-stroke);
+    transition: stroke $anim-speed-fast $anim-ease, transform $anim-speed-fast $anim-ease;
+    &:hover { stroke: var(--color-text-main); transform: scale(1.1); }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">FP</a>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="active">Portofolio</a></li>
+                        <li><a href="shop.html">Toko</a></li>
+                    </ul>
+                </nav>
+                <div class="header-controls">
+                    <label class="theme-switcher">
+                        <input type="checkbox" class="theme-toggle-input">
+                        <span class="slider"></span>
+                    </label>
+                    <button class="hamburger-menu" aria-label="Open navigation menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="profile-hero-section" data-animation="zoomIn">
+            <div class="container">
+                <img src="assets/profile-pic.svg" alt="Profile Picture" class="profile-pic">
+                <h1 class="gradient-text">ABUL BAYAR AL-IZHAR</h1>
+                <h2 class="typewriter">Futuristic Web Developer</h2>
+                <p class="intro-text">Seorang pelajar SMK TELEKOMUNIKASI DARUL 'ULUM yang bersemangat dalam dunia teknologi, khususnya di bidang software, robotika, dan Internet of Things. Selalu antusias untuk belajar hal baru dan menciptakan solusi inovatif melalui kode dan perangkat keras.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary glow animated infinite">Hubungi Saya</a>
+                    <a href="#projects" class="btn btn-secondary">Lihat Proyek</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <div class="container">
+                <div class="two-col-grid">
+                    <div class="info-card" data-animation="fadeInUp">
+                        <h3>Keahlian (Skills)</h3>
+                        <div class="tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">SCSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Responsive Design</span>
+                            <span class="tag">Git</span>
+                        </div>
+                    </div>
+                    <div class="info-card" data-animation="fadeInUp">
+                        <h3>Hobi (Hobbies)</h3>
+                        <div class="tags">
+                            <span class="tag">Sci-Fi Movies</span>
+                            <span class="tag">Gaming</span>
+                            <span class="tag">Reading</span>
+                            <span class="tag">Exploring Tech</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline-section">
+            <div class="container">
+                 <h2>Riwayat Pendidikan</h2>
+                <div class="timeline-card" data-animation="fadeInUp">
+                    <div class="timeline-item">
+                        <h4>University of Technology</h4>
+                        <p>Bachelor of Science in Computer Science | 2020 - 2024</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Future Tech High School</h4>
+                        <p>Science & Technology Major | 2017 - 2020</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <h2>Proyek Unggulan</h2>
+                <div class="project-list">
+                    <div class="project-card-horizontal" data-animation="fadeInUp">
+                        <div class="project-image">
+                            <img src="assets/project1.svg" alt="Project 1 Screenshot">
+                        </div>
+                        <div class="project-content">
+                            <h3>Project Title One</h3>
+                            <p>A brief description of the project, its goals, and the technologies used. This was a challenging but rewarding project.</p>
+                            <span class="status finished">Selesai</span>
+                        </div>
+                    </div>
+                    <div class="project-card-horizontal" data-animation="fadeInUp">
+                        <div class="project-image">
+                            <img src="assets/project2.svg" alt="Project 2 Screenshot">
+                        </div>
+                        <div class="project-content">
+                            <h3>Project Title Two</h3>
+                            <p>A brief description of the project, its goals, and the technologies used. This project is currently in active development.</p>
+                            <span class="status in-progress">Dalam Pengembangan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-card" data-animation="fadeInUp">
+                    <h2>Let's Collaborate</h2>
+                    <p>Have a project in mind or just want to say hello? Feel free to reach out.</p>
+                    <div class="social-links-large">
+                        <a href="#" aria-label="GitHub"><img src="assets/icon-github.svg" alt="GitHub"></a>
+                        <a href="#" aria-label="LinkedIn"><img src="assets/icon-linkedin.svg" alt="LinkedIn"></a>
+                        <a href="#" aria-label="Email"><img src="assets/icon-email.svg" alt="Email"></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer-bottom">
+        <div class="container">
+            <p>&copy; 2025 Futuristic Portofolio. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="GitHub"><img src="assets/icon-github.svg" alt="GitHub"></a>
+                <a href="#" aria-label="LinkedIn"><img src="assets/icon-linkedin.svg" alt="LinkedIn"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
